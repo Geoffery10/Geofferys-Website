@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Geoffery Powell | AI-assisted engineering &amp; game art</title>
+    <title>Geoffery Powell | Software engineer, AI agents &amp; automation</title>
     <meta
       name="description"
-      content="Geoffery Powell’s software engineering portfolio: try Sprite Studio, explore agent-assisted Jira triage, and see Unity game art. Download a one-page résumé."
+      content="Geoffery Powell builds software and AI agents that take on repetitive work. Explore agent-assisted Jira triage, C#/.NET and Python projects, and a one-page résumé."
     />
     <link rel="canonical" href="https://www.geoffery10.com/resume" />
     <link rel="icon" type="image/webp" href="/resume-assets/img/favicon.webp" />
     <meta name="theme-color" content="#ED3724" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Geoffery Powell | AI-assisted engineering &amp; game art" />
+    <meta property="og:title" content="Geoffery Powell | Software engineer, AI agents &amp; automation" />
     <meta
       property="og:description"
-      content="Try Sprite Studio, compare Jira triage decisions, and see my character art in motion."
+      content="Compare Jira triage decisions, see C#/.NET and Python projects, and try the tools I build for game art."
     />
     <meta property="og:url" content="https://www.geoffery10.com/resume" />
     <meta property="og:image" content="https://www.geoffery10.com/resume-assets/images/portfolio.jpg" />
@@ -37,8 +37,8 @@
     <header>
       <a class="logo" href="#top">GP<span>.</span></a>
       <nav aria-label="Main">
-        <a href="#work">Projects</a><a href="#agents">Agents</a><a href="#studio">Game art</a
-        ><a href="#experience">Résumé</a
+        <a href="#agents">Agents</a><a href="#software">Software</a><a href="#experience">Résumé</a
+        ><a href="#work">Creative</a
         ><a class="pill" href="https://www.linkedin.com/in/geoffery-powell/">LinkedIn ↗</a>
       </nav>
     </header>
@@ -47,26 +47,334 @@
         <div>
           <div class="by">
             <img src="/resume-assets/img/person.webp" alt="" />
-            <div class="micro"><span class="red">Software engineer / Agentic AI</span> Eureka, Illinois</div>
+            <div class="micro"><span class="red">Software engineer / AI agents &amp; automation</span> Eureka, Illinois</div>
           </div>
           <h1>Geoffery Powell<span>.</span></h1>
         </div>
         <div class="intro">
           <p>
-            I build .NET applications and AI workflows. I also make game art in Unity and build tools that
-            give me more time to create.
+            I build software and AI agents that take on repetitive work. My background is C#/.NET, APIs and
+            internal tools. I also make game art, and the tools that speed it up.
           </p>
+          <p class="stack">C#/.NET, Python, JavaScript, SQL, REST APIs, MCP, Docker</p>
           <div class="links">
-            <a href="#work">Try Sprite Studio ↓</a
+            <a href="#agents">See the Jira agent ↓</a
             ><a href="/resume-assets/Geoffery-Powell-Resume.pdf" download>Résumé PDF ↓</a
             ><a href="https://github.com/Geoffery10">GitHub ↗</a>
           </div>
         </div>
       </section>
+      <section id="agents">
+        <div class="row band micro">
+          <span>01 / Agentic automation</span><span class="optional">Jira &nbsp; / &nbsp; MCP &nbsp; / &nbsp; Python</span>
+        </div>
+        <div class="grid">
+          <article class="story">
+            <div class="micro red">International Friendships, Inc.</div>
+            <h2>An agent that checks before it acts.</h2>
+            <p>
+              I configure and maintain an agent that triages IT tickets in Jira. It reads each request, checks
+              the systems involved, then solves the ticket or sends it to the right IT tier with a handoff
+              note.
+            </p>
+            <ul class="rules">
+              <li><b>Solves</b> routine new-hire notices, once a second check confirms the account.</li>
+              <li><b>Routes</b> everything else by what the ticket needs. Unclear tickets start at Tier 1.</li>
+              <li><b>Never</b> replies to the requester or changes an account.</li>
+            </ul>
+            <button class="compare" id="compare">Compare new hires →</button>
+            <div class="queuePreview">
+              <div class="micro">Sample queue · <span id="totalCases"></span> tickets</div>
+              <div id="counts" role="group" aria-label="Filter tickets by who handles them"></div>
+              <button id="clearFilter" hidden>Show all tickets ↗</button>
+            </div>
+          </article>
+          <div class="panel" id="desk5">
+            <div class="row">
+              <span class="micro lamp">Ticket routing</span
+              ><span class="micro">Fictional cases · Offline</span>
+            </div>
+            <div class="chooser">
+              <button id="prevCase" aria-label="Previous ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+              <div class="pick">
+                <span aria-hidden="true">Choose a ticket</span>
+                <select id="issue" aria-label="Choose example ticket"></select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </div>
+              <button id="nextCase" aria-label="Next ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+              <i class="progress" aria-hidden="true"></i>
+            </div>
+            <div class="trace6" aria-live="polite">
+              <div class="request">
+                <div class="row">
+                  <span class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7" /></svg><span id="from5"></span></span><span id="caseNum"></span>
+                </div>
+                <h4>Incoming request</h4>
+                <p id="message"></p>
+              </div>
+              <ol class="findings">
+                <li>
+                  <span class="stepIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg></span>
+                  <h4>What the agent checked <span class="readOnly">Read-only</span></h4>
+                  <p id="found"></p>
+                </li>
+                <li>
+                  <span class="stepIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L5 6M12 13l7-7M5 11V6h5M19 11V6h-5" /></svg></span>
+                  <h4>Decision: <span id="decision6"></span> <span id="flag5" hidden></span></h4>
+                  <p id="reason6"></p>
+                </li>
+              </ol>
+              <div class="routeMap" data-active="Agent">
+                <ul class="lanes" aria-label="Where the ticket goes">
+                  <li data-lane="Agent"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3" /><path d="M12 8V4M9 13v2M15 13v2" /></svg><b>Solved by agent</b><span>Verified new-hire notices</span></li>
+                  <li data-lane="Tier 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3zM18.500 20c0 1.500-2 2-4.500 2" /></svg><b>Tier 1</b><span>Accounts, Google Workspace, how-to</span></li>
+                  <li data-lane="Tier 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5" /></svg><b>Tier 2</b><span>Salesforce, websites, approvals</span></li>
+                </ul>
+                <div class="jira6">
+                  <div class="row"><strong>Jira after triage</strong><span id="status6"></span></div>
+                  <dl>
+                    <div>
+                      <dt>Handled by</dt>
+                      <dd id="team6"></dd>
+                    </div>
+                    <div>
+                      <dt>Category</dt>
+                      <dd id="cat5"></dd>
+                    </div>
+                    <div>
+                      <dt>Platform</dt>
+                      <dd id="platform5"></dd>
+                    </div>
+                  </dl>
+                  <div class="handoff">
+                    <b id="followTitle"></b>
+                    <p id="why"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="repeat">↻ Replay triage</button>
+          </div>
+        </div>
+        <div class="more">
+          <article>
+            <div class="projectHeading">
+              <img
+                width="128"
+                height="128"
+                style="height: auto"
+                alt="Game cartridge with a modding wrench"
+                src="/resume-assets/images/projects/paragon.svg"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <div class="micro red">Agent testing / Paragon MCP</div>
+                <h3>Four bugs the test suite missed</h3>
+              </div>
+            </div>
+            <p>
+              I connected an AI agent to a desktop game-data editor through MCP, then tested it on a real
+              project. That exposed four bugs the automated tests missed. I checked the fix by saving an edit
+              and reading it back.
+            </p>
+            <a
+              class="source"
+              href="https://git.geoffery10.com/Geoffery10/Paragon-MCP/commit/bed55e6944ef850d63d4762cbeef79917b9ef173"
+              >Read the verification notes ↗</a
+            >
+          </article>
+          <article>
+            <div class="projectHeading">
+              <img
+                width="128"
+                height="128"
+                style="height: auto"
+                alt="Connected tool nodes"
+                src="/resume-assets/images/projects/mcp.svg"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <div class="micro red">MCP servers / Python</div>
+                <h3>Giving agents real tools</h3>
+              </div>
+            </div>
+            <p>
+              I write MCP servers so an agent can work with real systems instead of guessing. Mine cover image
+              generation in ComfyUI, a self-hosted media library, and CPU, memory and disk checks on Linux
+              containers.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="software">
+        <div class="row band micro">
+          <span>02 / Software &amp; integrations</span
+          ><span class="optional">C#/.NET &nbsp; / &nbsp; Python &nbsp; / &nbsp; APIs</span>
+        </div>
+        <div class="grid">
+          <article class="story">
+            <div class="micro red">C# &amp; ASP.NET Core / Indie API</div>
+            <h2>One API behind my personal site.</h2>
+            <p>
+              Indie API is the .NET backend for indie.geoffery10.com. It serves my articles and brings in data
+              from two other systems, so the site only has to talk to one place.
+            </p>
+            <p>
+              I use typed HTTP clients and dependency injection to keep each integration separate and
+              testable.
+            </p>
+            <a class="source" href="https://github.com/Geoffery10/Indie-API">Read the code on GitHub ↗</a>
+          </article>
+          <div class="panel">
+            <div class="row">
+              <span class="micro lamp">How it fits together</span><span class="micro">.NET 11 preview</span>
+            </div>
+            <ol class="findings">
+              <li>
+                <h4>The site makes a request</h4>
+                <p>ASP.NET Core minimal API endpoints cover articles, projects, art and Bible content.</p>
+              </li>
+              <li>
+                <h4>A service gets the data</h4>
+                <p>Markdown for articles, Immich for artwork, and Home Assistant for live state.</p>
+              </li>
+              <li>
+                <h4>Tests decide what ships</h4>
+                <p>GitHub Actions runs the test suite. The Docker image is published only if it passes.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="more">
+          <article>
+            <div class="projectHeading">
+              <img
+                width="128"
+                height="128"
+                style="height: auto"
+                alt="GMK104 Studio keyboard"
+                src="/resume-assets/images/projects/gmk104-studio.svg"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <div class="micro red">Python &amp; Qt / GMK104 Studio</div>
+                <h3>A keyboard editor for Linux</h3>
+              </div>
+            </div>
+            <p>
+              I wanted to customize my keyboard without booting Windows, so I built a native desktop app. It
+              uploads artwork to the screen and remaps four layers of keys. It backs up the current settings
+              first, and nothing is written until I review the changes.
+            </p>
+            <a class="source" href="https://github.com/Geoffery10/GMK104-Studio/releases/tag/v2.0"
+              >Explore the v2.0 release on GitHub ↗</a
+            >
+          </article>
+          <article>
+            <div class="projectHeading">
+              <img
+                width="128"
+                height="128"
+                style="height: auto"
+                alt="Audio mixer faders"
+                src="/resume-assets/images/projects/mixer.svg"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <div class="micro red">Python &amp; JavaScript / Home Assistant</div>
+                <h3>Live control for a mixing console</h3>
+              </div>
+            </div>
+            <p>
+              A Home Assistant integration that talks to Yamaha TF consoles directly over TCP. Move a fader on
+              the desk and the dashboard follows. I tested the protocol against a real TF1.
+            </p>
+            <a class="source" href="https://github.com/Geoffery10/hass-yamaha-tf"
+              >View the integration on GitHub ↗</a
+            >
+          </article>
+        </div>
+        <div class="runs">
+          <h3>I run what I build.</h3>
+          <p>
+            My home lab is a two-node Proxmox cluster running Linux containers and Docker. I manage the reverse
+            proxy, DNS, monitoring and local AI models myself, so I see what happens after a deploy.
+          </p>
+        </div>
+      </section>
+      <!-- GMK104 Studio keyboard icon: https://github.com/Geoffery10/GMK104-Studio/raw/main/gmk104_app/assets/gmk104-studio.svg
+MIT License
+
+Copyright (c) 2026 Geoffery10
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.-->
+      <section id="experience">
+        <div class="row band micro"><span>03 / Résumé</span><a href="#top">Back to top ↑</a></div>
+        <h2>Experience</h2>
+        <a href="/resume-assets/Geoffery-Powell-Resume.pdf" download class="pill download"
+          >Download résumé (PDF) ↓</a
+        >
+        <div class="job">
+          <b>International Friendships, Inc.</b><span>Software Engineer · Part-time contract</span><time>Aug 2026 - Present</time>
+          <ul>
+            <li>Configure and maintain agent-assisted Jira triage, including requester identification and ticket routing.</li>
+            <li>Classified 31 GitHub repositories by lifecycle status and archived 11 obsolete ones after team review.</li>
+            <li>Wrote the volunteer account policy now in force, and handle Google Workspace administration.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <b>Samaritan Ministries International</b><span>Software Developer</span><time>Apr 2023 - Oct 2025</time>
+          <ul>
+            <li>Delivered staff and member applications in C#, .NET, JavaScript, CoffeeScript and React.</li>
+            <li>Integrated a third-party payment provider and removed secrets from repositories.</li>
+            <li>Built internal tools and automations, and advised colleagues on practical, secure AI use.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <b>Blue Roof Labs</b><span>Computer Engineer</span><time>Jun 2020 - Jan 2023</time>
+          <ul>
+            <li>Led development of PRISM for diabetes management and of supply-chain risk-modeling tools.</li>
+            <li>Used clustering for an efficiency platform and genetic algorithms to optimize drone CAD designs.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <b>TSS Photography</b><span>Photographer and Editor</span><time>Aug 2015 - Present</time>
+          <ul>
+            <li>Lead photo shoots, manage client needs, and retouch and composite images.</li>
+          </ul>
+        </div>
+        <div class="bio">
+          <p><b>Education</b> · Computer Science, Southern Illinois University Carbondale, 2021</p>
+          <p>
+            <b>Community</b> · REVIVE Church leadership team, Cru Gaming VR ministry team lead, and Cru Peoria
+            volunteer leader. Previously volunteered on AI and VR projects with the Jesus Film Project.
+          </p>
+        </div>
+      </section>
       <section id="work">
         <div class="row band micro">
-          <span>01 / Projects I accelerated with AI</span
-          ><span class="optional">Game tools &nbsp; / &nbsp; Automation</span>
+          <span>04 / Creative tools &amp; Unity</span
+          ><span class="optional">Pixel art &nbsp; / &nbsp; Unity &nbsp; / &nbsp; Animation</span>
         </div>
         <div class="grid feature">
           <article class="story">
@@ -76,13 +384,9 @@
               A few hours.
             </h2>
             <p>
-              I drew the original sprites for Sakura, Winter, Mitsuki and Ansa by hand. Each character needed
-              dozens of class and weapon variants.
-            </p>
-            <p>
-              I worked with my coding agent, Yui-Hermes, to build <strong>Sprite Studio</strong>. It links
-              matching artwork so I can place a head once and export every required filename. Different tints
-              stay separate.
+              I drew the original sprites by hand. Each character then needed dozens of class and weapon
+              variants, so I worked with my coding agent, Yui-Hermes, to build <strong>Sprite Studio</strong>.
+              I place a head once and it exports every matching file.
             </p>
             <div class="roster">
               <div class="micro">Hand-drawn originals</div>
@@ -367,6 +671,8 @@
             </div>
           </div>
         </div>
+        <details class="gameMore">
+          <summary>See the characters in the game</summary>
         <section id="inGame" aria-label="Sakura and Friends mod showcase">
           <div class="row gameHeader">
             <div>
@@ -595,6 +901,7 @@
             </div>
           </div>
         </section>
+        </details>
         <dialog id="viewer6">
           <div class="row">
             <strong id="modalLabel"></strong><button aria-label="Close image" id="dismiss6">Close ×</button>
@@ -604,156 +911,10 @@
             <button aria-label="Previous image">←</button><button aria-label="Next image">→</button>
           </div>
         </dialog>
-        <div class="more">
-          <article>
-            <div class="projectHeading">
-              <img
-                width="128"
-                height="128"
-                style="height: auto"
-                alt="Game cartridge with a modding wrench"
-                src="/resume-assets/images/projects/paragon.svg"
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <div class="micro red">AI-assisted development / Paragon MCP</div>
-                <h3>Can an agent edit a mod safely?</h3>
-              </div>
-            </div>
-            <p>
-              I connected an AI agent to the Paragon editor. Testing on a real mod exposed four bugs the test
-              suite missed, including one that made every portrait look missing. I checked the fix by saving
-              an edit and reading it back.
-            </p>
-            <a
-              class="source"
-              href="https://git.geoffery10.com/Geoffery10/Paragon-MCP/commit/bed55e6944ef850d63d4762cbeef79917b9ef173"
-              >Read the verification notes ↗</a
-            >
-          </article>
-          <article>
-            <div class="projectHeading">
-              <img
-                width="128"
-                height="128"
-                style="height: auto"
-                alt="GMK104 Studio keyboard"
-                src="/resume-assets/images/projects/gmk104-studio.svg"
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <div class="micro red">More software / GMK104 Studio</div>
-                <h3>A keyboard editor for Linux</h3>
-              </div>
-            </div>
-            <p>
-              I wanted to customize my keyboard without booting Windows. My native Qt app uploads artwork to
-              the keyboard’s screen and lets me remap four layers of keys, then review changes before writing
-              them to the device.
-            </p>
-            <a class="source" href="https://github.com/Geoffery10/GMK104-Studio/releases/tag/v2.0"
-              >Explore the v2.0 release on GitHub ↗</a
-            >
-          </article>
-        </div>
-      </section>
-      <!-- GMK104 Studio keyboard icon: https://github.com/Geoffery10/GMK104-Studio/raw/main/gmk104_app/assets/gmk104-studio.svg
-MIT License
-
-Copyright (c) 2026 Geoffery10
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.-->
-      <section id="agents">
-        <div class="row band micro">
-          <span>02 / Agentic automation</span><span class="optional">Jira &nbsp; / &nbsp; Help desk</span>
-        </div>
-        <div class="grid">
-          <article class="story">
-            <div class="micro red">International Friendships, Inc.</div>
-            <h2>Same notice.<br />Different outcome.</h2>
-            <p>
-              I configure and maintain an agent that triages Jira tickets. It reads the request and comments,
-              checks the relevant system, then updates the ticket and verifies the result.
-            </p>
-            <p>
-              Compare two new-hire notices. One account is ready. The other has never been used. That
-              difference determines whether the agent can close the ticket or needs to bring in a person.
-            </p>
-            <button class="compare" id="compare">Compare new hires →</button>
-            <div class="queuePreview">
-              <div class="micro">Sample queue · <span id="totalCases"></span> tickets</div>
-              <div id="counts" role="group" aria-label="Filter tickets by outcome"></div>
-              <button id="clearFilter" hidden>Show all tickets ↗</button>
-            </div>
-          </article>
-          <div class="panel" id="desk5">
-            <div class="row">
-              <span class="micro lamp">Ticket routing</span
-              ><span class="micro">Fictional cases · Offline</span>
-            </div>
-            <div class="chooser">
-              <button id="prevCase" aria-label="Previous ticket">←</button
-              ><select id="issue" aria-label="Choose example ticket"></select
-              ><button id="nextCase" aria-label="Next ticket">→</button>
-            </div>
-            <div class="trace6" aria-live="polite">
-              <div class="row"><span id="from5"></span><span id="caseNum"></span></div>
-              <ol class="findings">
-                <li>
-                  <h4>Incoming request</h4>
-                  <p id="message"></p>
-                </li>
-                <li>
-                  <h4>What the agent checked</h4>
-                  <p id="found"></p>
-                </li>
-                <li>
-                  <h4>Decision: <span id="decision6"></span></h4>
-                  <p id="reason6"></p>
-                </li>
-              </ol>
-              <div class="jira6">
-                <div class="row"><strong>Jira after triage</strong><span id="status6"></span></div>
-                <dl>
-                  <dt>Team</dt>
-                  <dd id="team6"></dd>
-                  <dt>Category</dt>
-                  <dd id="cat5"></dd>
-                  <dt>Platform</dt>
-                  <dd id="platform5"></dd>
-                </dl>
-                <span id="flag5" hidden></span>
-                <div class="handoff">
-                  <b id="followTitle"></b>
-                  <p id="why"></p>
-                </div>
-              </div>
-            </div>
-            <button class="repeat">↻ Replay triage</button>
-          </div>
-        </div>
       </section>
       <section id="studio">
         <div class="row band">
-          <div class="micro">03 / Game art &amp; Unity</div>
+          <div class="micro">Game art &amp; Unity</div>
           <div class="seg" role="group" aria-label="Choose game art project">
             <button aria-pressed="true">Character</button><button aria-pressed="false">World</button
             ><button aria-pressed="false">2D motion</button>
@@ -924,39 +1085,6 @@ SOFTWARE.-->
             </div>
           </div>
         </div>
-      </section>
-      <section id="experience">
-        <div class="row band micro"><span>04 / Résumé</span><a href="#top">Back to top ↑</a></div>
-        <h2>Experience</h2>
-        <a href="/resume-assets/Geoffery-Powell-Resume.pdf" download class="pill download"
-          >Download résumé (PDF) ↓</a
-        >
-        <div class="job">
-          <b>International Friendships, Inc.</b><span>Software Engineer · Part-time contract</span
-          ><time>Aug 2026 - Present</time>
-        </div>
-        <div class="job">
-          <b>Samaritan Ministries International</b><span>Software Developer</span
-          ><time>Apr 2023 - Oct 2025</time>
-        </div>
-        <div class="job">
-          <b>Blue Roof Labs</b><span>Computer Engineer</span><time>Jun 2020 - Jan 2023</time>
-        </div>
-        <div class="job">
-          <b>TSS Photography</b><span>Photographer and Editor</span><time>Aug 2015 - Present</time>
-        </div>
-        <div class="bio">
-          <p>
-            At Samaritan, I integrated a payment provider and built staff and member applications in C#/.NET
-            and JavaScript. At Blue Roof Labs, I led development of PRISM for diabetes management and tools
-            for modeling supply-chain risk.
-          </p>
-        </div>
-        <p><b>Education</b> · Computer Science, Southern Illinois University Carbondale, 2021</p>
-        <p>
-          <b>Community</b> · REVIVE Church leadership team, Cru Gaming VR ministry team lead, and Cru Peoria
-          volunteer leader.
-        </p>
       </section>
     </main>
     <footer>

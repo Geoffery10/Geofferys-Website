@@ -13,7 +13,7 @@ function wire(sel, fn) {
   all(sel).forEach((el, i) => el.addEventListener("click", () => fn(i)));
 }
 // Keep bookmarks from the previous portfolio working.
-const oldSections = { "#home": "#top", "#about": "#experience", "#portfolio": "#work" };
+const oldSections = { "#home": "#top", "#about": "#experience", "#portfolio": "#agents" };
 function restoreBookmark() {
   const target = oldSections[location.hash];
   if (target) $(target).scrollIntoView();
