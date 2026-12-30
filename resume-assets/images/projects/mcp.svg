@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Agent connected to three tools">
+<rect width="128" height="128" rx="20" fill="#111"/>
+<g transform="rotate(-6 64 64)">
+<path d="M46 64H66M66 64V32H82M66 64H82M66 64V96H82" fill="none" stroke="#b8bdc3" stroke-width="5" stroke-linejoin="round"/>
+<rect x="16" y="47" width="34" height="38" rx="8" fill="#090909"/><rect x="16" y="43" width="34" height="38" rx="8" fill="#ed1935"/>
+<path d="M25 56l7 6-7 6M35 69h7" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#cbd0d5"><rect x="82" y="20" width="28" height="24" rx="5"/><rect x="82" y="52" width="28" height="24" rx="5"/><rect x="82" y="84" width="28" height="24" rx="5"/></g>
+<g fill="#ed1935"><circle cx="96" cy="32" r="4"/><circle cx="96" cy="64" r="4"/><circle cx="96" cy="96" r="4"/></g>
+</g></svg>
