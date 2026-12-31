@@ -3214,3 +3214,8 @@ body:has(#viewer6[open]) {
     width: 17px;
   }
 }
+.siteNote {
+  flex-basis: 100%;
+  color: #555;
+  font-size: 14px;
+}
